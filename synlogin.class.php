@@ -1,0 +1,124 @@
+<?php
+
+if (!defined('IN_DISCUZ')) {
+	exit('Access Denied');
+}
+
+if (
+	preg_match('/(imnew|register|login)/', $_SERVER['REQUEST_URI']) &
+	!preg_match('/(lostp)/', $_SERVER['REQUEST_URI'])
+) {
+	header('Location: /sso/?page=login&msg=' . base64_encode('纸飞机无需注册啦！新用户可以直接使用教务处账号登录。') . '&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
+}
+else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
+	header('Location: /sso/?action=logout&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
+}
+
+function checkLogin() {
+	session_start();
+	require_once libfile('function/member');
+	require_once libfile('function/forum');
+	loaducenter();
+	$uid = isset($_SESSION['myauth_uid']) ? $_SESSION['myauth_uid'] : -1;
+	if ($uid > 0) {
+		$user = getuserbyuid($uid, 1);
+		if (!$user) {
+			// 自动激活
+			$groupid = 10;
+			$user = uc_get_user($uid, 1);
+			C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
+			// 获取学号
+			$ch = curl_init();
+			curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getuser');
+			curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+			curl_setopt($ch, CURLOPT_POST, 1);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(array('uid' => $uid)));
+			$result = json_decode(curl_exec($ch), true);
+			$result = $result[0];
+			C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
+			$user = getuserbyuid($uid);
+		}
+		uc_user_synlogin($uid);
+		setloginstatus($user, 1296000);
+	}
+	else {
+		uc_user_synlogout();
+		clearcookies();
+	}
+}
+
+function codeInject() {
+	$str = <<<EOF
+<style>
+#lsform{
+	display:none;
+}
+</style>
+EOF;
+	return $str;
+}
+
+class plugin_synlogin {
+	function global_cpnav_top() {
+		checkLogin();
+		return codeInject();
+	}
+	function global_cpnav_extra2() {
+		$redirect_uri = base64_encode($_SERVER['REQUEST_URI']);
+		$str = <<<EOF
+<style>
+.z.wi{
+	position:relative;
+}
+#sso_link{
+	position:absolute;
+	top:58px;
+	right:0;
+	background:#007EFF;
+	width:100px;
+}
+#sso_link a{
+	display:block;
+	width:100%;
+	text-align:center;
+}
+#sso_link a:hover{
+	background:#0057B0;
+	text-decoration:none;
+}
+</style>
+<div id="sso_link">
+<a href="/sso/?page=login&redirect_uri={$redirect_uri}">快速登录</a>
+<a href="javascript:;" onclick="showWindow('login', 'member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
+</div>
+EOF;
+		return isset($_SESSION['myauth_uid']) ? '' : $str;
+	}
+	function global_footer() {
+		$url = '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
+		return <<<EOF
+<script>
+var ta=new String(showWindow.toString());
+var showWindow2=ta.toLocaleString().replace("function showWindow","function showWindow2");
+eval(showWindow2);
+var showWindow=function(){
+	console.log(arguments);
+	if(
+		arguments[0]=='login'&&
+		arguments[1].indexOf('lostp')<0
+	)window.location.href="{$url}";
+	else showWindow2(arguments[0],arguments[1],arguments[2],arguments[3])();
+}
+</script>
+EOF;
+	}
+}
+
+class mobileplugin_synlogin {
+	function global_header_mobile() {
+		checkLogin();
+		return codeInject();
+	}
+}
+
+?>
