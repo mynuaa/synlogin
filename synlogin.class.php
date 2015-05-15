@@ -16,10 +16,10 @@ else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 
 function checkLogin() {
 	session_start();
+	$uid = isset($_SESSION['myauth_uid']) ? $_SESSION['myauth_uid'] : -1;
 	require_once libfile('function/member');
 	require_once libfile('function/forum');
 	loaducenter();
-	$uid = isset($_SESSION['myauth_uid']) ? $_SESSION['myauth_uid'] : -1;
 	if ($uid > 0) {
 		$user = getuserbyuid($uid, 1);
 		if (!$user) {
