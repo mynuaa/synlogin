@@ -53,6 +53,7 @@ function codeInject() {
 #lsform{
 	display:none;
 }
+{$_SESSION['myauth_uid']}
 </style>
 EOF;
 	return $str;
