@@ -54,6 +54,9 @@ function checkLogin() {
 
 function codeInject() {
 	$str = <<<EOF
+<script>
+if(location.href.indexOf("myrefresh")>=0)location.href=location.href.replace(/[?&]myrefresh/,"");
+</script>
 <style>
 #lsform{
 	display:none;
@@ -69,7 +72,7 @@ class plugin_synlogin {
 		return codeInject();
 	}
 	function global_cpnav_extra2() {
-		$redirect_uri = base64_encode($_SERVER['REQUEST_URI']);
+		$redirect_uri = base64_encode($_SERVER['REQUEST_URI'] . '&myrefresh');
 		$str = <<<EOF
 <style>
 .z.wi{
@@ -100,7 +103,7 @@ EOF;
 		return isset($_COOKIE['myauth_uid']) ? '' : $str;
 	}
 	function global_footer() {
-		$url = '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
+		$url = '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI'] . '&myrefresh');
 		return <<<EOF
 <script>
 var ta=new String(showWindow.toString());
