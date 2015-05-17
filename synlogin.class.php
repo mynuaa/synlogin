@@ -15,7 +15,11 @@ else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 }
 
 function checkLogin() {
-	$uid = isset($_SESSION['myauth_uid']) ? $_SESSION['myauth_uid'] : -1;
+	if (isset($_COOKIE['myauth_uid'])) {
+		$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
+		$uid = $uid[1];
+	}
+	else $uid = -1;
 	require_once libfile('function/member');
 	require_once libfile('function/forum');
 	loaducenter();
@@ -52,7 +56,6 @@ function codeInject() {
 #lsform{
 	display:none;
 }
-{$_SESSION['myauth_uid']}
 </style>
 EOF;
 	return $str;
@@ -92,7 +95,7 @@ class plugin_synlogin {
 <a href="javascript:;" onclick="showWindow('login', 'member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
 </div>
 EOF;
-		return isset($_SESSION['myauth_uid']) ? '' : $str;
+		return isset($_COOKIE['myauth_uid']) ? '' : $str;
 	}
 	function global_footer() {
 		$url = '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
