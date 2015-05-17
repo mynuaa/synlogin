@@ -1,0 +1,37 @@
+<?php
+
+require_once libfile('function/member');
+require_once libfile('function/forum');
+loaducenter();
+if (isset($_COOKIE['myauth_uid'])) {
+	$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
+	$uid = intval($uid[1]);
+}
+else {
+	$uid = -1;
+}
+if ($uid > 0) {
+	$user = getuserbyuid($uid, 1);
+	if (!$user) {
+		// 自动激活
+		$groupid = 10;
+		$user = uc_get_user($uid, 1);
+		C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
+		// 获取学号
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getuser');
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_POST, 1);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(array('uid' => $uid)));
+		$result = json_decode(curl_exec($ch), true);
+		$result = $result[0];
+		C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
+		$user = getuserbyuid($uid);
+	}
+	uc_user_synlogin($uid);
+	setloginstatus($user, 1296000);
+}
+
+header('Location: ' . base64_decode($_GET['redirect_uri']));
+
+?>
