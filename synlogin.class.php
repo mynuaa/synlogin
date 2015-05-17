@@ -45,6 +45,11 @@ function checkLogin() {
 		}
 		uc_user_synlogin($uid);
 		setloginstatus($user, 1296000);
+		if($GLOBALS['_G']['member']['newprompt']) {
+			$GLOBALS['_G']['member']['newprompt_num'] = C::t('common_member_newprompt')->fetch($GLOBALS['_G']['member']['uid']);
+			$GLOBALS['_G']['member']['newprompt_num'] = unserialize($GLOBALS['_G']['member']['newprompt_num']['data']);
+			$GLOBALS['_G']['member']['category_num'] = helper_notification::get_categorynum($GLOBALS['_G']['member']['newprompt_num']);
+		}
 	}
 	else {
 		uc_user_synlogout();
@@ -60,7 +65,7 @@ function codeInject() {
 }
 </style>
 EOF;
-	return $str . '<style>' . json_encode($GLOBALS['_G']['member']) . '</style>';
+	return $str;
 }
 
 class plugin_synlogin {
