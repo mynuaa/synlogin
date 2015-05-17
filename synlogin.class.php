@@ -72,7 +72,10 @@ class plugin_synlogin {
 		return codeInject();
 	}
 	function global_cpnav_extra2() {
-		$redirect_uri = base64_encode($_SERVER['REQUEST_URI'] . '&myrefresh');
+		$redirect_uri = $_SERVER['REQUEST_URI'];
+		if (preg_match('/\?/', $redirect_uri)) $redirect_uri .= '&myrefresh';
+		else $redirect_uri .= '?myrefresh';
+		$redirect_uri = base64_encode($redirect_uri);
 		$str = <<<EOF
 <style>
 .z.wi{
@@ -103,7 +106,10 @@ EOF;
 		return isset($_COOKIE['myauth_uid']) ? '' : $str;
 	}
 	function global_footer() {
-		$url = '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI'] . '&myrefresh');
+		$redirect_uri = $_SERVER['REQUEST_URI'];
+		if (preg_match('/\?/', $redirect_uri)) $redirect_uri .= '&myrefresh';
+		else $redirect_uri .= '?myrefresh';
+		$url = '/sso/?page=login&redirect_uri=' . base64_encode($redirect_uri);
 		return <<<EOF
 <script>
 var ta=new String(showWindow.toString());
