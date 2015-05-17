@@ -54,13 +54,11 @@ function checkLogin() {
 
 function codeInject() {
 	$str = <<<EOF
-<script>
-if(location.href.indexOf("myrefresh")>=0)location.href=location.href.replace(/[?&]myrefresh/,"");
-</script>
 <style>
 #lsform{
 	display:none;
 }
+{$GLOBALS['_G']['member']}
 </style>
 EOF;
 	return $str;
