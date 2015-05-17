@@ -14,8 +14,6 @@ else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 	header('Location: /sso/?action=logout&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
 }
 
-session_start();
-
 function checkLogin() {
 	$uid = isset($_SESSION['myauth_uid']) ? $_SESSION['myauth_uid'] : -1;
 	require_once libfile('function/member');
