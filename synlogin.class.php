@@ -15,14 +15,16 @@ else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 }
 
 function checkLogin() {
-	if (isset($_COOKIE['myauth_uid'])) {
-		$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
-		$uid = $uid[1];
-	}
-	else $uid = -1;
 	require_once libfile('function/member');
 	require_once libfile('function/forum');
 	loaducenter();
+	if (isset($_COOKIE['myauth_uid'])) {
+		$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
+		$uid = intval($uid[1]);
+	}
+	else {
+		$uid = -1;
+	}
 	if ($uid > 0) {
 		$user = getuserbyuid($uid, 1);
 		if (!$user) {
