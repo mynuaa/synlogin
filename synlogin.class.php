@@ -58,10 +58,9 @@ function codeInject() {
 #lsform{
 	display:none;
 }
-{$GLOBALS['_G']['member']}
 </style>
 EOF;
-	return $str;
+	return $str . '<style>' . json_encode($GLOBALS['_G']['member']) . '</style>';
 }
 
 class plugin_synlogin {
