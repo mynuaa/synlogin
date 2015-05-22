@@ -110,6 +110,24 @@ class plugin_synlogin {
 EOF;
 		return isset($_COOKIE['myauth_uid']) ? '' : $str;
 	}
+	function global_usernav_extra1() {
+		return <<<EOF
+<script>
+	function showmyrepeats(){
+		if(!$("myrepeats_menu")){
+			menu=document.createElement("div");
+			menu.id="myrepeats_menu";
+			menu.style.display="none";
+			menu.className="p_pop";
+			$("append_parent").appendChild(menu);
+			ajaxget("plugin.php?id=synlogin:getrepeats","myrepeats_menu","ajaxwaitid");
+		}
+		showMenu({"ctrlid":"myrepeats","duration":2});
+	}
+</script>
+<a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="delayShow(this, showmyrepeats)"></a>
+EOF;
+	}
 	function global_footer() {
 		$redirect_uri = (preg_match('/localhost/', $_SERVER['HTTP_HOST']) ? '/zfj/discuz' : '') . '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
