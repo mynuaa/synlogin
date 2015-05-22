@@ -20,6 +20,7 @@ function checkLogin() {
 	loaducenter();
 	if (isset($_COOKIE['myauth_uid'])) {
 		$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
+		$guest = (isset($uid[2]) && $uid[2] == 'guest');
 		$uid = intval($uid[1]);
 	}
 	else {
@@ -27,7 +28,7 @@ function checkLogin() {
 	}
 	if ($uid > 0) {
 		$user = getuserbyuid($uid, 1);
-		if (!$user) {
+		if (!$user && !$guest) {
 			// 自动激活
 			$groupid = 10;
 			$user = uc_get_user($uid, 1);
@@ -45,6 +46,10 @@ function checkLogin() {
 		}
 		uc_user_synlogin($uid);
 		setloginstatus($user, 1296000);
+		setglobal('uid', getglobal('uid', 'member'));
+		setglobal('username', getglobal('username', 'member'));
+		setglobal('adminid', getglobal('adminid', 'member'));
+		setglobal('groupid', getglobal('groupid', 'member'));
 		if($GLOBALS['_G']['member']['newprompt']) {
 			$GLOBALS['_G']['member']['newprompt_num'] = C::t('common_member_newprompt')->fetch($GLOBALS['_G']['member']['uid']);
 			$GLOBALS['_G']['member']['newprompt_num'] = unserialize($GLOBALS['_G']['member']['newprompt_num']['data']);
