@@ -113,17 +113,26 @@ EOF;
 	function global_usernav_extra1() {
 		return <<<EOF
 <script>
-	function showmyrepeats(){
-		if(!$("myrepeats_menu")){
-			menu=document.createElement("div");
-			menu.id="myrepeats_menu";
-			menu.style.display="none";
-			menu.className="p_pop";
-			$("append_parent").appendChild(menu);
-			ajaxget("plugin.php?id=synlogin:getrepeats","myrepeats_menu","ajaxwaitid");
-		}
-		showMenu({"ctrlid":"myrepeats","duration":2});
+function showmyrepeats(){
+	if(!$("myrepeats_menu")){
+		menu=document.createElement("div");
+		menu.id="myrepeats_menu";
+		menu.style.display="none";
+		menu.className="p_pop";
+		$("append_parent").appendChild(menu);
+		ajaxget("plugin.php?id=synlogin:getrepeats","myrepeats_menu","ajaxwaitid");
 	}
+	showMenu({"ctrlid":"myrepeats","duration":2});
+}
+function switchTo(uid){
+	var xhr=new XMLHttpRequest();
+	xhr.open("GET","/sso/?action=switchuser&id="+uid,true);
+	xhr.withCredentials=true;
+	xhr.onreadystatechange=function(){
+		if(xhr.readyState==4&&xhr.status==200)window.location.reload();
+	}
+	xhr.send(null);
+}
 </script>
 <a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="delayShow(this, showmyrepeats)"></a>
 EOF;

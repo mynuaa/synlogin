@@ -12,7 +12,27 @@ function getUserList() {
 		$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
 		$guest = (isset($uid[2]) && $uid[2] == 'guest');
 		$uid = intval($uid[1]);
-		return '<li><a href="javascript:;">新马甲系统即将上线，敬请期待^_^</a></li>';
+		// curl获取数据
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getusercount');
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_HEADER, 0);
+		curl_setopt($ch, CURLOPT_COOKIE, 'myauth_uid=' . rawurlencode($_COOKIE['myauth_uid']));
+		$result = explode("\t", curl_exec($ch));
+		$count = count($result);
+		$t = '';
+		if ($count <= 1) {
+			$t .= '<li><a href="javascript:;">你没有其它马甲了</a></li>';
+		}
+		else {
+			for ($i = 0; $i < $count; $i++) {
+				if ($result[$i] != $uid) {
+					$user = uc_get_user($result[$i], 1);
+					$t .= '<li><a onclick="switchTo(' . $result[$i] . ')" href="javascript:;">' . $user[1] . '</a></li>';
+				}
+			}
+		}
+		return $t;
 	}
 	else {
 		die();
