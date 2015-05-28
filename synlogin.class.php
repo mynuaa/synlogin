@@ -6,8 +6,8 @@ if (!defined('IN_DISCUZ')) {
 
 if (
 	preg_match('/(imnew|register|login)/', $_SERVER['REQUEST_URI']) &&
-	!preg_match('/(lostp)/', $_SERVER['REQUEST_URI'] &&
-	!preg_match('/(primarybegin)/', $_SERVER['REQUEST_URI']))
+	!preg_match('/(lostp)/', $_SERVER['REQUEST_URI']) &&
+	!preg_match('/(primarybegin)/', $_SERVER['REQUEST_URI'])
 ) {
 	header('Location: /sso/?page=login&msg=' . base64_encode('纸飞机无需注册啦！新用户可以直接使用教务处账号登录。') . '&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
 }
