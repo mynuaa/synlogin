@@ -18,13 +18,12 @@ function getUserList() {
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		curl_setopt($ch, CURLOPT_HEADER, 0);
 		curl_setopt($ch, CURLOPT_COOKIE, 'myauth_uid=' . rawurlencode($_COOKIE['myauth_uid']));
-		$result = explode("\t", curl_exec($ch));
-		$count = count($result);
-		$t = '';
-		if ($count <= 1) {
-			$t .= '<li><a href="javascript:;">你没有其它马甲了</a></li>';
-		}
+		$result = curl_exec($ch);
+		if ($result == '') $count = 0;
 		else {
+			$result = explode("\t", $result);
+			$count = count($result);
+			$t = '';
 			for ($i = 0; $i < $count; $i++) {
 				if ($result[$i] != $uid) {
 					$user = uc_get_user($result[$i], 1);
@@ -32,6 +31,7 @@ function getUserList() {
 				}
 			}
 		}
+		if ($count < 2) $t .= '<li><b><a href="/sso/?page=newrepeat">创建新马甲</a></b></li>';
 		return $t;
 	}
 	else {

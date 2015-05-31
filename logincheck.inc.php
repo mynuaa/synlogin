@@ -33,5 +33,3 @@ if ($uid > 0) {
 }
 
 header('Location: ' . base64_decode($_GET['redirect_uri']));
-
-?>

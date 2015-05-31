@@ -166,5 +166,3 @@ class mobileplugin_synlogin {
 		return codeInject();
 	}
 }
-
-?>
