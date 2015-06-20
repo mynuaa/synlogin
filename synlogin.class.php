@@ -145,15 +145,11 @@ EOF;
 		return <<<EOF
 <script>
 var ta=new String(showWindow.toString());
-var showWindow2=ta.toLocaleString().replace("function showWindow","function showWindow2");
-eval(showWindow2);
+var showWindowFunction=ta.toLocaleString().replace("function showWindow","function showWindow2");
+eval(showWindowFunction);
 var showWindow=function(){
-	console.log(arguments);
-	if(
-		arguments[0]=='login'&&
-		arguments[1].indexOf('lostp')<0
-	)window.location.href="{$url}";
-	else showWindow2(arguments[0],arguments[1],arguments[2],arguments[3])();
+	if(arguments[0]=='login'&&arguments[1].indexOf('lostp')<0)window.location.href="{$url}";
+	else showWindow2(arguments[0],arguments[1],arguments[2],arguments[3]);
 }
 </script>
 EOF;
