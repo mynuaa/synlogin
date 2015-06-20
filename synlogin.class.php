@@ -9,7 +9,7 @@ if (
 	!preg_match('/(lostp)/', $_SERVER['REQUEST_URI']) &&
 	!preg_match('/(primarybegin)/', $_SERVER['REQUEST_URI'])
 ) {
-	header('Location: /sso/?page=login&msg=' . base64_encode('纸飞机无需注册啦！新用户可以直接使用教务处账号登录。') . '&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
+	header('Location: /sso/?page=login&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
 }
 else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 	header('Location: /sso/?action=logout&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
@@ -106,7 +106,7 @@ class plugin_synlogin {
 </style>
 <div id="sso_link">
 <a href="/sso/?page=login&redirect_uri={$redirect_uri}">快速登录</a>
-<a href="javascript:;" onclick="showWindow('login', 'member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
+<a href="javascript:;" onclick="showWindow('login','member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
 </div>
 EOF;
 		return isset($_COOKIE['myauth_uid']) ? '' : $str;
@@ -135,7 +135,7 @@ function switchTo(uid){
 	xhr.send(null);
 }
 </script>
-<a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="delayShow(this, showmyrepeats)"></a>
+<a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="delayShow(this,showmyrepeats)"></a>
 EOF;
 	}
 	function global_footer() {
