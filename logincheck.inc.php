@@ -25,8 +25,7 @@ if ($uid > 0) {
 		case 'MALLUSER':
 			$groupid = 10;
 			break;
-		}
-		switch 
+		} 
 		$user = uc_get_user($uid, 1);
 		C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
 		// 获取学号
