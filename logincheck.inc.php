@@ -41,6 +41,15 @@ if ($uid > 0) {
 	}
 	uc_user_synlogin($uid);
 	setloginstatus($user, 1296000);
+	setglobal('uid', getglobal('uid', 'member'));
+	setglobal('username', getglobal('username', 'member'));
+	setglobal('adminid', getglobal('adminid', 'member'));
+	setglobal('groupid', getglobal('groupid', 'member'));
+	if($GLOBALS['_G']['member']['newprompt']) {
+		$GLOBALS['_G']['member']['newprompt_num'] = C::t('common_member_newprompt')->fetch($GLOBALS['_G']['member']['uid']);
+		$GLOBALS['_G']['member']['newprompt_num'] = unserialize($GLOBALS['_G']['member']['newprompt_num']['data']);
+		$GLOBALS['_G']['member']['category_num'] = helper_notification::get_categorynum($GLOBALS['_G']['member']['newprompt_num']);
+	}
 }
 
 header('Location: ' . base64_decode($_GET['redirect_uri']));
