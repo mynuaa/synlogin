@@ -71,6 +71,9 @@ function checkLogin() {
 		uc_user_synlogout();
 		clearcookies();
 	}
+	return <<<EOF
+<script>var uid={$uid};</script>
+EOF;
 }
 
 function codeInject() {
@@ -86,8 +89,7 @@ EOF;
 
 class plugin_synlogin {
 	function global_cpnav_top() {
-		checkLogin();
-		return codeInject();
+		return checkLogin() . codeInject();
 	}
 	function global_cpnav_extra2() {
 		$redirect_uri = (preg_match('/localhost/', $_SERVER['HTTP_HOST']) ? '/zfj/discuz' : '') . '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
