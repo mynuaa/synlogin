@@ -86,7 +86,7 @@ EOF;
 
 class plugin_synlogin {
 	function global_cpnav_top() {
-		checkLogin()
+		checkLogin();
 		return codeInject();
 	}
 	function global_cpnav_extra2() {
