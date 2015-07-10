@@ -32,7 +32,7 @@ if ($uid > 0) {
 			$groupid = 46;
 			break;
 		case 'MALLUSER':
-			$groupid = 10;
+			$groupid = 72;
 			break;
 		}
 		C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
