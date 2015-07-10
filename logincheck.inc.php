@@ -5,6 +5,7 @@ require_once libfile('function/forum');
 loaducenter();
 if (isset($_COOKIE['myauth_uid'])) {
 	$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
+	$role = isset($uid[2]) ? $uid[2] : 'NORMAL';
 	$uid = intval($uid[1]);
 }
 else {
@@ -14,7 +15,18 @@ if ($uid > 0) {
 	$user = getuserbyuid($uid, 1);
 	if (!$user) {
 		// 自动激活
-		$groupid = 10;
+		switch ($role) {
+		case 'NORMAL':
+			$groupid = 10;
+			break;
+		case 'FRESHMAN':
+			$groupid = 46;
+			break;
+		case 'MALLUSER':
+			$groupid = 10;
+			break;
+		}
+		switch 
 		$user = uc_get_user($uid, 1);
 		C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
 		// 获取学号
