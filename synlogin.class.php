@@ -72,7 +72,7 @@ function checkLogin() {
 		clearcookies();
 	}
 	return <<<EOF
-<script>var uid={$uid};</script>
+<script>var uid={$uid};//{$_COOKIE['myauth_uid']}</script>
 EOF;
 }
 
