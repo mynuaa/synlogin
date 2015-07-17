@@ -7,6 +7,7 @@ if (!defined('IN_DISCUZ')) {
 if (
 	preg_match('/(imnew|register|login)/', $_SERVER['REQUEST_URI']) &&
 	!preg_match('/(lostp)/', $_SERVER['REQUEST_URI']) &&
+	!preg_match('/(modcp)/', $_SERVER['REQUEST_URI']) &&
 	!preg_match('/(primarybegin)/', $_SERVER['REQUEST_URI'])
 ) {
 	header('Location: /sso/?page=login&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
