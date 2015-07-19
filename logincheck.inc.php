@@ -25,14 +25,14 @@ if ($uid > 0) {
 		$result = json_decode(curl_exec($ch), true);
 		$result = $result[0];
 		switch ($result['auth_ded']) {
-		case 'NORMAL':
-			$groupid = 10;
-			break;
 		case 'FRESHMAN':
 			$groupid = 46;
 			break;
 		case 'MALLUSER':
 			$groupid = 72;
+			break;
+		default:
+			$groupid = 10;
 			break;
 		}
 		C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
