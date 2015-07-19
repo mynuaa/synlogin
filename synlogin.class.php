@@ -56,9 +56,6 @@ function checkLogin() {
 			C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
 			$user = getuserbyuid($uid);
 		}
-		else {
-			C::t('common_member')->update($uid, array('groupid' => $groupid));
-		}
 		uc_user_synlogin($uid);
 		setloginstatus($user, 1296000);
 		setglobal('uid', getglobal('uid', 'member'));
