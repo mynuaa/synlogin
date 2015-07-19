@@ -40,7 +40,7 @@ if ($uid > 0) {
 		$user = getuserbyuid($uid);
 	}
 	else {
-		if (preg_match('/^..14...../', $result['auth_ded']))
+		if (preg_match('/^..15...../', $result['auth_ded']))
 			C::t('common_member')->update($uid, array('groupid' => $groupid));
 	}
 	uc_user_synlogin($uid);
