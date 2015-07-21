@@ -1,19 +1,18 @@
 <?php
 
+// ==================================================================
+// 【注意，请务必保证本段代码与synlogin.class.php中的checkLogin函数完全相同】
+// ==================================================================
 require_once libfile('function/member');
 require_once libfile('function/forum');
 loaducenter();
 if (isset($_COOKIE['myauth_uid'])) {
+	// 解密uid
 	$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
-	$role = isset($uid[2]) ? $uid[2] : 'NORMAL';
 	$uid = intval($uid[1]);
-}
-else {
-	$uid = -1;
-}
-if ($uid > 0) {
+	// 尝试在discuz中通过uid获取用户信息
 	$user = getuserbyuid($uid, 1);
-	// 获取学号
+	// 从sso系统中通过uid获取学号
 	$ch = curl_init();
 	curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getuser');
 	curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
@@ -21,28 +20,36 @@ if ($uid > 0) {
 	curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(array('uid' => $uid)));
 	$result = json_decode(curl_exec($ch), true);
 	$result = $result[0];
+	// 根据学号判断用户类型
 	switch ($result['auth_ded']) {
 	case 'FRESHMAN':
+		// 若学号是FRESHMAN，则用户组为南航新生
 		$groupid = 46;
 		break;
 	case 'MALLUSER':
+		// 若学号是MALLUSER，则用户组为纸飞机合作商家
 		$groupid = 72;
 		break;
-	default:
-		$groupid = 10;
-		break;
 	}
+	// 用户组计算完毕
 	if (!$user) {
-		// 自动激活
+		// 若之前没有在discuz中注册，则自动注册、更新信息并激活
 		$user = uc_get_user($uid, 1);
 		C::t('common_member')->insert($uid, $user[1], md5(random(10)), $user[2], $_G['clientip'], $groupid, $init_arr);
 		C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
 		$user = getuserbyuid($uid);
 	}
 	else {
-		if (preg_match('/^..15...../', $result['auth_ded']))
-			C::t('common_member')->update($uid, array('groupid' => $groupid));
+		// 这里是之前有在discuz中注册过的情况
+		// 8为未激活用户，46为南航新生，这个在discuz后台“用户组”可以查到
+		// 只要通过了教务处验证，这两个用户组需要无条件更新为10（韶华一笑间）
+		$groupsNeedUpdate = array(8, 46);
+		if (in_array($GLOBALS['_G']['member'], $groupsNeedUpdate)) {
+			C::t('common_member')->update($uid, array('groupid' => 10));
+			$GLOBALS['_G']['member'] = 10;
+		}
 	}
+	// 下面是原版discuz的登录函数
 	uc_user_synlogin($uid);
 	setloginstatus($user, 1296000);
 	setglobal('uid', getglobal('uid', 'member'));
@@ -55,5 +62,11 @@ if ($uid > 0) {
 		$GLOBALS['_G']['member']['category_num'] = helper_notification::get_categorynum($GLOBALS['_G']['member']['newprompt_num']);
 	}
 }
+else {
+	// 强行退出
+	uc_user_synlogout();
+	clearcookies();
+}
 
+// 这里不用保证了
 header('Location: ' . base64_decode($_GET['redirect_uri']));
