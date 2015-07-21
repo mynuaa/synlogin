@@ -32,7 +32,7 @@ function getUserList() {
 			}
 		}
 		if ($count < 2) $t .= '<li><b><a href="/sso/?page=newrepeat">创建新马甲</a></b></li>';
-		$t .= '<li><b><a href="/sso/?page=wechatbind" target="_blank">微信绑定</a></b></li>';
+		$t .= '<li><b><a href="javascript:;" onclick="window.open(\'/sso/?page=wechatbind\',\'_blank\')">微信绑定</a></b></li>';
 		return $t;
 	}
 	else {
