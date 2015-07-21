@@ -63,6 +63,7 @@ if (isset($_COOKIE['myauth_uid'])) {
 		$groupsNeedUpdate = array(8, 46);
 		if (in_array($GLOBALS['_G']['member']['groupid'], $groupsNeedUpdate)) {
 			C::t('common_member')->update($uid, array('groupid' => 10));
+			C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
 			$GLOBALS['_G']['member']['groupid'] = 10;
 		}
 	}
