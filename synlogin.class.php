@@ -99,7 +99,6 @@ EOF;
 
 class plugin_synlogin {
 	function global_cpnav_top() {
-		checkLogin();
 		return codeInject();
 	}
 	function global_cpnav_extra2() {
@@ -181,7 +180,6 @@ EOF;
 
 class mobileplugin_synlogin {
 	function global_header_mobile() {
-		checkLogin();
 		return codeInject();
 	}
 }
