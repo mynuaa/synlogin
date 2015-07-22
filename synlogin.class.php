@@ -61,10 +61,12 @@ if (isset($_COOKIE['myauth_uid'])) {
 		// 8为未激活用户，46为南航新生，这个在discuz后台“用户组”可以查到
 		// 只要通过了教务处验证，这两个用户组需要无条件更新为10（韶华一笑间）
 		$groupsNeedUpdate = array(8, 46);
-		if (in_array($GLOBALS['_G']['member']['groupid'], $groupsNeedUpdate)) {
-			C::t('common_member')->update($uid, array('groupid' => 10));
-			C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
-			$GLOBALS['_G']['member']['groupid'] = 10;
+		if (!in_array($result['auth_ded'], array('FRESHMAN', 'MALLUSER'))) {
+			if (in_array($GLOBALS['_G']['member']['groupid'], $groupsNeedUpdate)) {
+				C::t('common_member')->update($uid, array('groupid' => 10));
+				C::t('common_member_profile')->update($uid, array('field1' => $result['auth_ded']));
+				$GLOBALS['_G']['member']['groupid'] = 10;
+			}
 		}
 	}
 	// 下面是原版discuz的登录函数
