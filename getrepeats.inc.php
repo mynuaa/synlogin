@@ -1,4 +1,4 @@
-<?php
+<?
 
 if (!defined('IN_DISCUZ')) {
 	exit('Access Denied');
@@ -9,9 +9,8 @@ function getUserList() {
 	require_once libfile('function/forum');
 	loaducenter();
 	if (isset($_COOKIE['myauth_uid'])) {
-		$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
-		$guest = (isset($uid[2]) && $uid[2] == 'guest');
-		$uid = intval($uid[1]);
+		$uid = json_decode(my_decrypt($_COOKIE['myauth_uid']), true);
+		$uid = intval($uid['uid']);
 		// curl获取数据
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getusercount');
@@ -43,5 +42,3 @@ function getUserList() {
 echo '<?xml version="1.0" encoding="utf-8"?><root><![CDATA[<ul>';
 echo getUserList();
 echo '</ul>]]></root>';
-
-?>

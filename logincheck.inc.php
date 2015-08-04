@@ -1,15 +1,22 @@
 <?php
 
+if (!defined('IN_DISCUZ')) {
+	exit('Access Denied');
+}
+
+require_once 'functions.inc.php';
+
 // ==================================================================
 // 【注意，请务必保证本段代码与synlogin.class.php中的checkLogin函数完全相同】
 // ==================================================================
+// 检查用户登录状态
 require_once libfile('function/member');
 require_once libfile('function/forum');
 loaducenter();
 if (isset($_COOKIE['myauth_uid'])) {
 	// 解密uid
-	$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
-	$uid = intval($uid[1]);
+	$uid = json_decode(my_decrypt($_COOKIE['myauth_uid']), true);
+	$uid = intval($uid['uid']);
 	// 尝试在discuz中通过uid获取用户信息
 	$user = getuserbyuid($uid, 1);
 	// 从sso系统中通过uid获取学号

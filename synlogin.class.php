@@ -1,4 +1,4 @@
-<?php
+<?
 
 if (!defined('IN_DISCUZ')) {
 	exit('Access Denied');
@@ -16,6 +16,8 @@ else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 	header('Location: /sso/?action=logout&redirect_uri=' . base64_encode($_SERVER['HTTP_REFERER']));
 }
 
+require_once 'functions.inc.php';
+
 // =============================================================
 // 【注意，请务必保证本段的代码与logincheck.inc.php中的上半部分完全相同】
 // =============================================================
@@ -25,8 +27,8 @@ require_once libfile('function/forum');
 loaducenter();
 if (isset($_COOKIE['myauth_uid'])) {
 	// 解密uid
-	$uid = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
-	$uid = intval($uid[1]);
+	$uid = json_decode(my_decrypt($_COOKIE['myauth_uid']), true);
+	$uid = intval($uid['uid']);
 	// 尝试在discuz中通过uid获取用户信息
 	$user = getuserbyuid($uid, 1);
 	// 从sso系统中通过uid获取学号
@@ -105,7 +107,7 @@ class plugin_synlogin {
 		return codeInject();
 	}
 	function global_cpnav_extra2() {
-		$redirect_uri = (preg_match('/localhost/', $_SERVER['HTTP_HOST']) ? '/zfj/discuz' : '') . '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
+		$redirect_uri = '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
 		$str = <<<EOF
 <style>
@@ -164,7 +166,7 @@ function switchTo(uid){
 EOF;
 	}
 	function global_footer() {
-		$redirect_uri = (preg_match('/localhost/', $_SERVER['HTTP_HOST']) ? '/zfj/discuz' : '') . '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
+		$redirect_uri = '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
 		$url = '/sso/?page=login&redirect_uri=' . $redirect_uri;
 		return <<<EOF
