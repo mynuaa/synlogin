@@ -9,8 +9,6 @@ function getUserList() {
 	require_once libfile('function/forum');
 	loaducenter();
 	if (isset($_COOKIE['myauth_uid'])) {
-		$uid = json_decode(my_decrypt($_COOKIE['myauth_uid']), true);
-		$uid = intval($uid['uid']);
 		// curl获取数据
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getusercount');
@@ -24,10 +22,8 @@ function getUserList() {
 			$count = count($result);
 			$t = '';
 			for ($i = 0; $i < $count; $i++) {
-				if ($result[$i] != $uid) {
-					$user = uc_get_user($result[$i], 1);
-					$t .= '<li><a onclick="switchTo(' . $result[$i] . ')" href="javascript:;">' . $user[1] . '</a></li>';
-				}
+				$user = uc_get_user($result[$i], 1);
+				$t .= '<li><a onclick="switchTo(' . $result[$i] . ')" href="javascript:;">' . $user[1] . '</a></li>';
 			}
 		}
 		if ($count < 2) $t .= '<li><b><a href="/sso/?page=newrepeat">创建新马甲</a></b></li>';
