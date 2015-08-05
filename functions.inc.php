@@ -57,3 +57,13 @@ function my_decrypt($str) {
 	openssl_private_decrypt($encrypted, $str, $private_key) || die('failed');
 	return $str;
 }
+function getuid() {
+	if (!($uid = my_decrypt($_COOKIE['myauth_uid']))) {
+		setcookie('myauth_uid', '', time() - 3600);
+		return false;
+	}
+	if (!$uid) return false;
+	$uid = json_decode($uid, true);
+	$uid = intval($uid['uid']);
+	return $uid;
+}

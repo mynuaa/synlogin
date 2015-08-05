@@ -27,8 +27,7 @@ require_once libfile('function/forum');
 loaducenter();
 if (isset($_COOKIE['myauth_uid'])) {
 	// 解密uid
-	$uid = json_decode(my_decrypt($_COOKIE['myauth_uid']), true);
-	$uid = intval($uid['uid']);
+	$uid = getuid();
 	// 尝试在discuz中通过uid获取用户信息
 	$user = getuserbyuid($uid, 1);
 	// 从sso系统中通过uid获取学号
