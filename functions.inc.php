@@ -47,14 +47,14 @@ define('PUBLIC_KEY_FOR_JS', 'CCD6422D748DAB63F9CEAEC9315A844B647B01F40637899706C
 // 通过本应用的公钥加密
 function my_encrypt($str) {
 	$public_key = openssl_pkey_get_public(PUBLIC_KEY);
-	openssl_public_encrypt($str, $encrypted, $public_key) || die('failed');
+	if (openssl_public_encrypt($str, $encrypted, $public_key)) return false;
 	return $encrypted;
 }
 // 通过本应用的私钥解密
 function my_decrypt($str) {
 	$encrypted = base64_decode($str);
 	$private_key = openssl_pkey_get_private(PRIVATE_KEY);
-	openssl_private_decrypt($encrypted, $str, $private_key) || die('failed');
+	if (!openssl_private_decrypt($encrypted, $str, $private_key)) return false;
 	return $str;
 }
 function getuid() {
