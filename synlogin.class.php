@@ -12,6 +12,7 @@ if (preg_match('/micromessenger/i', $_SERVER['HTTP_USER_AGENT'])) {
 			$result = json_decode($result, true);
 			$openid = json_encode($result['openid']);
 			// 处理绑定/登录
+			die($openid);
 			$user = file_get_contents("http://my.nuaa.edu.cn/sso/?action=getuserbyopenid&openid={$openid}");
 			$user = json_decode($user, true);
 		}
