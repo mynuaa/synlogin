@@ -12,9 +12,10 @@ if (preg_match('/micromessenger/i', $_SERVER['HTTP_USER_AGENT'])) {
 			$result = json_decode($result, true);
 			$openid = json_encode($result['openid']);
 			// 处理绑定/登录
-			die($openid);
 			$user = file_get_contents("http://my.nuaa.edu.cn/sso/?action=getuserbyopenid&openid={$openid}");
 			$user = json_decode($user, true);
+			$arr = ['uid' => $uid];
+			setcookie('myauth_uid', my_encrypt(json_encode($arr)), time() + 3600 * 10000, '/', NULL, NULL, true);
 		}
 		else {
 			// 跳到授权页面
