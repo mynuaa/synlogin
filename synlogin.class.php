@@ -17,6 +17,7 @@ if (preg_match('/micromessenger/i', $_SERVER['HTTP_USER_AGENT'])) {
 			$arr = ['uid' => $uid];
 			setcookie('myauth_uid', my_encrypt(json_encode($arr)), time() + 3600 * 10000, '/', NULL, NULL, true);
 			header('Location: ' . $_SERVER['REQUEST_URI']);
+			exit();
 		}
 		else {
 			// 跳到授权页面
