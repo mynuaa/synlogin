@@ -4,6 +4,8 @@ if (!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
 
+require_once 'functions.inc.php';
+
 if (preg_match('/micromessenger/i', $_SERVER['HTTP_USER_AGENT'])) {
 	if (!isset($_COOKIE['myauth_uid'])) {
 		if (isset($_GET['code'])) {
@@ -15,10 +17,8 @@ if (preg_match('/micromessenger/i', $_SERVER['HTTP_USER_AGENT'])) {
 			// 处理绑定/登录
 			$user = file_get_contents("http://my.nuaa.edu.cn/sso/?action=getuserbyopenid&openid={$openid}");
 			$user = json_decode($user, true);
-			var_dump($user);
 			$arr = ['uid' => $user['uid']];
 			setcookie('myauth_uid', my_encrypt(json_encode($arr)), time() + 3600 * 10000, '/', NULL, NULL, true);
-			var_dump($arr);
 			header('Location: ' . $_SERVER['REQUEST_URI']);
 			exit();
 		}

@@ -47,8 +47,8 @@ define('PUBLIC_KEY_FOR_JS', 'CCD6422D748DAB63F9CEAEC9315A844B647B01F40637899706C
 // 通过本应用的公钥加密
 function my_encrypt($str) {
 	$public_key = openssl_pkey_get_public(PUBLIC_KEY);
-	if (openssl_public_encrypt($str, $encrypted, $public_key)) return false;
-	return $encrypted;
+	if (!openssl_public_encrypt($str, $encrypted, $public_key)) return false;
+	return base64_encode($encrypted);
 }
 // 通过本应用的私钥解密
 function my_decrypt($str) {
