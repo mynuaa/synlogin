@@ -117,13 +117,13 @@ else {
 
 // 这里不用保证了
 function codeInject() {
-	$str = <<<EOF
+	$str = <<<EOL
 <style>
 #lsform{
 	display:none;
 }
 </style>
-EOF;
+EOL;
 	return $str;
 }
 
@@ -134,7 +134,7 @@ class plugin_synlogin {
 	function global_cpnav_extra2() {
 		$redirect_uri = '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
-		$str = <<<EOF
+		$str = <<<EOL
 <style>
 .z.wi{
 	position:relative;
@@ -160,11 +160,11 @@ class plugin_synlogin {
 <a href="/sso/?page=login&redirect_uri={$redirect_uri}">快速登录</a>
 <a href="javascript:;" onclick="showWindow('login','member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
 </div>
-EOF;
+EOL;
 		return isset($_COOKIE['myauth_uid']) ? '' : $str;
 	}
 	function global_usernav_extra1() {
-		return <<<EOF
+		return <<<EOL
 <script>
 function showmyrepeats(){
 	if(!$("myrepeats_menu")){
@@ -188,13 +188,13 @@ function switchTo(uid){
 }
 </script>
 <a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="delayShow(this,showmyrepeats)"></a>
-EOF;
+EOL;
 	}
 	function global_footer() {
 		$redirect_uri = '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
 		$url = '/sso/?page=login&redirect_uri=' . $redirect_uri;
-		return <<<EOF
+		return <<<EOL
 <script>
 var ta=new String(showWindow.toString());
 var showWindowFunction=ta.toLocaleString().replace("function showWindow","function showWindow2");
@@ -204,7 +204,7 @@ var showWindow=function(){
 	else showWindow2(arguments[0],arguments[1],arguments[2],arguments[3]);
 }
 </script>
-EOF;
+EOL;
 	}
 }
 
