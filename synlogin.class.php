@@ -135,32 +135,6 @@ class plugin_synlogin {
 		$redirect_uri = '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
 		$str = <<<EOL
-<style>
-.z.wi{
-	position:relative;
-}
-#sso_link{
-    position: absolute;
-    top: 62px;
-    right: 0;
-    background: #6C5B7B;
-    width: 121px;
-    height: 60px;
-}
-#sso_link a{
-    display: block;
-    width: 100%;
-    text-align: center;
-    height: 32px;
-    line-height: 32px;
-    color: white;
-    font-size: 1.1em;
-}
-#sso_link a:hover{
-	background:#C06C84;
-	text-decoration:none;
-}
-</style>
 <div id="sso_link">
 <a href="/sso/?page=login&redirect_uri={$redirect_uri}">快速登录</a>
 <a href="javascript:;" onclick="showWindow('login','member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
