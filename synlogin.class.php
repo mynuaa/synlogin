@@ -131,7 +131,7 @@ class plugin_synlogin {
 	function global_cpnav_top() {
 		return codeInject();
 	}
-	function global_cpnav_extra2() {
+	function global_login() {
 		$redirect_uri = '/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']);
 		$redirect_uri = base64_encode($redirect_uri);
 		$str = <<<EOL
@@ -140,19 +140,24 @@ class plugin_synlogin {
 	position:relative;
 }
 #sso_link{
-	position:absolute;
-	top:58px;
-	right:0;
-	background:#007EFF;
-	width:100px;
+    position: absolute;
+    top: 152px;
+    right: 471px;
+    background: #6C5B7B;
+    width: 121px;
+    height: 60px;
 }
 #sso_link a{
-	display:block;
-	width:100%;
-	text-align:center;
+    display: block;
+    width: 100%;
+    text-align: center;
+    height: 32px;
+    line-height: 32px;
+    color: white;
+    font-size: 1.1em;
 }
 #sso_link a:hover{
-	background:#0057B0;
+	background:#C06C84;
 	text-decoration:none;
 }
 </style>
