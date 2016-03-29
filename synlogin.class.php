@@ -142,7 +142,7 @@ class plugin_synlogin {
 #sso_link{
     position: absolute;
     top: 152px;
-    right: 471px;
+    right: 480px;
     background: #6C5B7B;
     width: 121px;
     height: 60px;
