@@ -113,52 +113,36 @@ var showWindow=function(){
 </script>
 EOL;
 	if (tips()) {
+		$url = base64_encode('/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']));
 		$tip = <<<EOL
-<div id='tip'>
-<div id='bord'>提醒
-<input type="button" id='close' onclick='close()'>
-</div>
-<a href='http://localhost/sso/?page=update&redirect_uri=L3BsdWdpbi5waHA/aWQ9c3lubG9naW46bG9naW5jaGVjayZyZWRpcmVjdF91cmk9TDNwbWFpOW1iM0oxYlM1d2FIQT0=' style='color:red;'>&nbsp;&nbsp;绑定学号</a>即可获取全部版块的发帖权限，之后更可以通过学号直接登录纸飞机.
+<div class="focus plugin" id="tips">
+    <div class="bm">
+        <div class="bm_h cl"><a href="javascript:;" onclick="$('tips').style.display='none';" class="y" title="关闭">关闭</a>
+            <h2>提醒</h2></div>
+        <div class="bm_c">
+            <dl class="xld cl bbda">
+                <dd>
+                	<p>你还没有绑定学号!</p>
+                	<p>绑定学号即可获取全部版块的发帖权限，之后更可以通过学号直接登录纸飞机。</p>
+                </dd>
+            </dl>
+            <p class="ptn cl"><a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="$('tips').style.display='none';" class="xi2 y" target="_blank" id="to">点击这里绑定 »</a></p>
+        </div>
+    </div>
 </div>
 <style>
-#tip{
-	width: 200px;
-    height: 240px;
-    border: 1px #007EFF solid;
-    float:right;
-    font-size:1.5em;
-    font-family:"微软雅黑";
-    padding:15px;
-    margin-right:45px;
-    position:relative;
-    top:-300px;
+	#tips{
+	margin-right: 15px;
+    position:fixed;
+    right:0;
+    bottom:0;
     z-index:100;
 }
-#bord{
-	position:relative;
-	top:-15px;
-	left:-15px;
-	margin:0;
-	background-color:#74B8FF;
-	border:3px #007EFF solid;
-	width:216px;
-	height:45px;
-	color:white;
-	padding-left:10px;
-	line-height:45px;
+#to{
+	color: red;
 }
-#close{
-	width:10px;
-	height:10px;
-	float:right;
-	border:1px #000 solid;
-}
+
 </style>
-<script>
-function close() {
-	document.getElementById('tip').style.display = 'none';
-}
-</script>
 EOL;
 	$str = $str . $tip;
 	}
@@ -173,6 +157,15 @@ class mobileplugin_synlogin {
 
 	function global_footer_mobile()
 	{
-		return tips();
+// 		if(tips()){
+// 			$str = <<<EOL
+// <div>
+// 	<a href='http://my.nuaa.edu.cn/sso/?page=update&redirect_uri=L3BsdWdpbi5waHA/aWQ9c3lubG9naW46bG9naW5jaGVjayZyZWRpcmVjdF91cmk9TDNwbWFpOW1iM0oxYlM1d2FIQT0=' style='color:red;'>&nbsp;&nbsp;绑定学号</a>即可获取全部版块的发帖权限，之后更可以通过学号直接登录纸飞机.
+// </div>
+// EOL;
+// 		}else{
+// 			$str = "123";
+// 		}
+// 		return $str;
 	}
 }
