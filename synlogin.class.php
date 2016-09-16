@@ -47,11 +47,7 @@ function tips()
 	curl_close($ch);
 	$result = json_decode($return, true);
 
-	if($result[0]['auth_ded'] == "FRESHMAN"){
-		return true;
-	}else{
-		return false;
-	}
+	return $result[0]['auth_ded'] == 'FRESHMAN';
 }
 
 
@@ -113,7 +109,7 @@ var showWindow=function(){
 </script>
 EOL;
 	if (tips()) {
-		$url = base64_encode('/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']));
+		$jump_url = base64_encode('/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']));
 		$tip = <<<EOL
 <div class="focus plugin" id="tips">
     <div class="bm">
@@ -122,7 +118,7 @@ EOL;
         <div class="bm_c">
             <dl class="xld cl bbda">
                 <dd>
-                	<p>你还没有绑定学号!</p>
+                	<p>你还没有绑定学号！</p>
                 	<p>绑定学号即可获取全部版块的发帖权限，之后更可以通过学号直接登录纸飞机。</p>
                 </dd>
             </dl>
@@ -147,26 +143,74 @@ EOL;
 EOL;
 	$str = $str . $tip;
 	}
-	return $str . $_G['uid'];
+	return $str;
 	}
 }
 
 class mobileplugin_synlogin {
+
 	function global_header_mobile() {
-		return codeInject();
+		$string = codeInject();
+		if(tips()){
+			$jump_url = base64_encode('/plugin.php?id=synlogin:logincheck&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']));
+
+			$tip_mobile = <<<EOL
+<div class="head_tips" id="tipss">
+    <div class="word" id="cont">
+        立刻绑定学号，即可获取全部版块的发帖权限。
+    <a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="$('#tipss').css('display','none');" class="xi2 y" target="_blank" id="to">点击这里绑定 »</a>
+    </div>
+    <div>
+		<a class="close_2" href="javascript:void(0);" onclick="$('#tipss').css('display','none');"></a>
+	</div>
+</div>
+<style>
+#tipss{
+	position: relative;
+	margin: 5px 10px;
+    border-radius: 2px;
+    border: 1px solid #D1E6F3;
+    background: #F6F3F3;
+	font-size: 1.3rem;
+    padding: 8px 12px;
+    -webkit-box-shadow: 2px 0 12px -5px rgba(0,0,0,.25);
+    -moz-box-shadow: 2px 0 12px -5px rgba(0,0,0,.25);
+    box-shadow: 2px 0 12px -5px rgba(0,0,0,.25);
+	-webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+#cont{
+	width: 94%;
+}
+.close_2{
+	position: relative;
+    display: inline-block;
+    height: 15px;
+    width: 15px;
+    opacity: 1;
+    background: url(/template/superx_tmpl_wmh/resources/i/close.png);
+    background-size: 18px;
+}
+#to{
+	position: relative;
+	right: 0;
+	bottom: 0;
+	color: red;
+}
+#tipss>div{
+	display:inline-block;
+}
+</style>
+EOL;
+		}else{
+			$tip_mobile = "";
+		}
+		$string = $string . $tip_mobile;
+		return $string;
 	}
 
 	function global_footer_mobile()
 	{
-// 		if(tips()){
-// 			$str = <<<EOL
-// <div>
-// 	<a href='http://my.nuaa.edu.cn/sso/?page=update&redirect_uri=L3BsdWdpbi5waHA/aWQ9c3lubG9naW46bG9naW5jaGVjayZyZWRpcmVjdF91cmk9TDNwbWFpOW1iM0oxYlM1d2FIQT0=' style='color:red;'>&nbsp;&nbsp;绑定学号</a>即可获取全部版块的发帖权限，之后更可以通过学号直接登录纸飞机.
-// </div>
-// EOL;
-// 		}else{
-// 			$str = "123";
-// 		}
-// 		return $str;
+
 	}
 }
