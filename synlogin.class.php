@@ -122,7 +122,7 @@ EOL;
                 	<p>绑定学号即可获取全部版块的发帖权限，之后更可以通过学号直接登录纸飞机。</p>
                 </dd>
             </dl>
-            <p class="ptn cl"><a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="$('tips').style.display='none';" class="xi2 y" target="_blank" id="to">点击这里绑定 »</a></p>
+            <p class="ptn cl"><a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="document.getElementById('tips').style.display='none';" class="xi2 y" target="_blank" id="to">点击这里绑定 »</a></p>
         </div>
     </div>
 </div>
@@ -157,8 +157,8 @@ class mobileplugin_synlogin {
 			$tip_mobile = <<<EOL
 <div class="head_tips" id="tipss">
     <div class="word" id="cont">
-        立刻绑定学号，即可获取全部版块的发帖权限。
-    <a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="$('#tipss').css('display','none');" class="xi2 y" target="_blank" id="to">点击这里绑定 »</a>
+        绑定学号，以获取全部版块发帖权限。
+    <a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="$('#tipss').css('display','none');" class="xi2 y" target="_blank" id="to">点击绑定 »</a>
     </div>
     <div>
 		<a class="close_2" href="javascript:void(0);" onclick="$('#tipss').css('display','none');"></a>
@@ -180,7 +180,7 @@ class mobileplugin_synlogin {
     box-sizing: border-box;
 }
 #cont{
-	width: 94%;
+	width: 92%;
 }
 .close_2{
 	position: relative;
