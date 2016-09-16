@@ -157,7 +157,7 @@ class mobileplugin_synlogin {
 			$tip_mobile = <<<EOL
 <div class="head_tips" id="tipss">
     <div class="word" id="cont">
-        绑定学号，以获取全部版块发帖权限。
+        绑定学号以获取全部版块发帖权限。
     <a href="http://my.nuaa.edu.cn/sso/?page=update&redirect_uri={$jump_url}" onclick="$('#tipss').css('display','none');" class="xi2 y" target="_blank" id="to">点击绑定 »</a>
     </div>
     <div>
@@ -169,7 +169,7 @@ class mobileplugin_synlogin {
 	position: relative;
 	margin: 5px 10px;
     border-radius: 2px;
-    border: 1px solid #D1E6F3;
+    border: 1px solid #DDD;
     background: #F6F3F3;
 	font-size: 1.3rem;
     padding: 8px 12px;
