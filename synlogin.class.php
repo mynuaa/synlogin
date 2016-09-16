@@ -131,7 +131,8 @@ EOL;
     </div>
 </div>
 <style>
-	#tips{
+#tips{
+	background:transparent;
 	margin-right: 15px;
     position:fixed;
     right:0;
