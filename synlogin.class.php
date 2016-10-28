@@ -74,7 +74,7 @@ function showmyrepeats(){
 		menu=document.createElement("div");
 		menu.id="myrepeats_menu";
 		menu.style.display="none";
-		menu.className="p_pop";
+		menu.className="p_pop black_pop";
 		$("append_parent").appendChild(menu);
 		ajaxget("plugin.php?id=synlogin:getrepeats","myrepeats_menu","ajaxwaitid");
 	}
@@ -90,7 +90,7 @@ function switchTo(uid){
 	xhr.send(null);
 }
 </script>
-<a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="delayShow(this,showmyrepeats)"></a>
+<a id="myrepeats" class="myrepeats" href="javascript:;" onmouseover="showmyrepeats()"></a>
 EOL;
 	}
 	function global_footer() {
