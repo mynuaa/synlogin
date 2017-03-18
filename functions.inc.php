@@ -68,7 +68,7 @@ function checkLogin() {
 		$user = getuserbyuid($uid, 1);
 		// 从sso系统中通过uid获取学号
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getuser');
+		curl_setopt($ch, CURLOPT_URL, "http://{$_SERVER['HTTP_HOST']}:{$_SERVER['SERVER_PORT']}/sso/?action=getuser");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		curl_setopt($ch, CURLOPT_POST, 1);
 		curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(array('uid' => $uid)));

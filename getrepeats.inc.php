@@ -11,7 +11,7 @@ function getUserList() {
 	if (isset($_COOKIE['myauth_uid'])) {
 		// curl获取数据
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'http://localhost/sso/?action=getusercount');
+		curl_setopt($ch, CURLOPT_URL, "http://{$_SERVER['HTTP_HOST']}:{$_SERVER['SERVER_PORT']}/sso/?action=getusercount");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		curl_setopt($ch, CURLOPT_HEADER, 0);
 		curl_setopt($ch, CURLOPT_COOKIE, 'myauth_uid=' . rawurlencode($_COOKIE['myauth_uid']));

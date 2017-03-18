@@ -35,7 +35,7 @@ EOL;
 function tips()
 {
 	$ch = curl_init ();
-	$url = 'http://localhost/sso/?action=getuser';
+	$url = "http://{$_SERVER['HTTP_HOST']}:{$_SERVER['SERVER_PORT']}/sso/?action=getuser";
 	$uid = getuid();
 	$data = array('uid'=>$uid);
 	curl_setopt($ch,CURLOPT_URL,$url);
