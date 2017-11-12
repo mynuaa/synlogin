@@ -22,18 +22,10 @@ else if (preg_match('/(logout)/', $_SERVER['REQUEST_URI'])) {
 }
 
 function codeInject() {
-	$str = <<<EOL
-<style>
-#lsform{
-	display:none;
-}
-</style>
-EOL;
-	return $str;
+	return '<style>#lsform{display:none}</style>';
 }
 
-function tips()
-{
+function tips() {
 	$ch = curl_init ();
 	$url = "http://{$_SERVER['HTTP_HOST']}:{$_SERVER['SERVER_PORT']}/sso/?action=getuser";
 	$uid = getuid();
@@ -60,7 +52,7 @@ class plugin_synlogin {
 		$redirect_uri = base64_encode($redirect_uri);
 		$str = <<<EOL
 <div id="sso_link">
-<a href="/sso/?page=login&redirect_uri={$redirect_uri}">快速登录</a>
+<a href="/sso/?page=login&redirect_uri={$redirect_uri}">注册/登录</a>
 <a href="javascript:;" onclick="showWindow('login','member.php?mod=logging&action=login&viewlostpw=1')">找回密码</a>
 </div>
 EOL;
